@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MySchool App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-details-box {
+            /* margin-top: px; */
+            /* background: #e3f1f5; */
+            padding: 1.5rem 3.5rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .contact-details-box h2 {
+            color: #4e73df;
+            margin-bottom: 10px;
+        }
+
+        /*location style starts*/
+
+        .loc-container {
+            align-items: center;
+            text-align: center;
+        }
+
+        .loc-img {
+            height: 400px;
+            padding: 40px;
+        }
+
+        /*location style ends*/
+
+
+
+        /* social link section starts */
+        .back-short-cont {
+            padding: 20px 0 0 0;
+        }
+
+        .back-short-cont-heading {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .back-short-cont-heading h2 {
+            font-size: 40px;
+            font-weight: 600;
+            color: #4e73df;
+        }
+
+        .back-short-cont-heading p {
+            font-size: 20px;
+            font-weight: 200;
+            padding: 0 10px;
+        }
+
+        .glo-container {
+            margin-bottom: 50px;
+            text-align: center;
+            z-index: 3;
+        }
+
+        .cen {
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        /* .cont-1 {
+             background: linear-gradient(to top, #dfe8ec  0%, #dfe8ec 100%);
+        }
+
+        .cont-2 {
+            background: linear-gradient(to top, #dfe8ec  0%, #dfe8ec 100%);
+        }
+
+        .cont-3 {
+            background: linear-gradient(to top, #dfe8ec  0%, #dfe8ec 100%);
+        }
+
+        .cont-4 {
+           background: linear-gradient(to top, #dfe8ec  0%, #dfe8ec 100%);
+        } */
+
+        .global-content {
+            display: inline-block;
+            width: calc(100% / 2);
+            margin: 0 -2px;
+            padding: 10px 20px;
+            box-sizing: border-box;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .img-with-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .img-with-link-text h2 {
+            font-size: 20px;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .img-with-link-text-link {
+            /* margin-top: 15px; */
+            text-align: left;
+        }
+
+        .img-with-link-text-link a {
+            /* text-decoration: none; */
+            font-weight: 100;
+            color: #333;
+        }
+
+        .img-with-link-text-link a:hover {
+            color: #0aa9f3;
+        }
+
+        .img-with-link i {
+            font-size: 50px;
+            margin-left: 5px;
+        }
+
+        @media screen and (max-width: 800px) {
+            .global-content {
+                width: 50%;
+            }
+        }
+
+        @media screen and (max-width: 500px) {
+            .contact-details-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-box h2 {
+                font-size: 25px;
+            }
+
+            .contact-details-box p {
+                font-size: 14px;
+            }
+
+            .loc-img {
+                height: 400px;
+                padding: 2rem 1.5rem;
+            }
+
+            .cen {
+                padding: 2rem 1.5rem;
+            }
+
+            .global-content {
+                width: 50%;
+                padding: 1.2rem;
+            }
+
+            .back-short-cont-heading h2 {
+                font-size: 25px;
+            }
+
+            .back-short-cont-heading p {
+                font-size: 12px;
+                font-weight: 200;
+            }
+
+            .img-with-link-text h2 {
+                font-size: 14px;
+                line-height: 10px;
+            }
+
+            .img-with-link-text-link a {
+                font-size: 12px;
+            }
+
+            .img-with-link i {
+                font-size: 30px;
+            }
+
+        }
+
+        /* social link section ends */
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="hamburger" onclick="toggleSidebar()">☰</div>
+        <div class="bell"><i class="fa-solid fa-bell"></i></div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="close-btn" onclick="toggleSidebar()">✖</span>
+        </div>
+        <div class="profile-section">
+            <img src="Untitled (22).png" alt="Profile Picture">
+            <h3>Mary Jane</h3>
+            <p>Student</p>
+        </div>
+        <ul>
+            <li><a href="#" onclick="switchTab('profile')">Profile</a></li>
+            <li><a href="#">Privacy & Policy</a></li>
+            <li><a href="#">Terms & condition</a></li>
+            <li><a href="#">Log Out</a></li>
+        </ul>
+    </aside>
+
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+
+    <div class="bottom-nav">
+        <a href="index.html"><button>
+                <i class="fas fa-home"></i>
+                <p>Home</p>
+            </button></a>
+        <a href="discover.html"><button>
+                <i class="fa-solid fa-compass"></i>
+                <p>Explore</p>
+            </button></a>
+        <a href="performance.html"><button>
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <p>Results</p>
+            </button></a>
+        <a href="contact"><button class="active">
+                <i class="fa-solid fa-headset"></i>
+                <p>Contact</p>
+            </button></a>
+    </div>
+
+
+
+
+    <!-- Contact Section -->
+    <div class="contact-details-box" data-aos="zoom-in">
+        <h2>School Contact </h2>
+        <p><strong>Email:</strong> contact@myschool.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <p><strong>Address:</strong> 123 School Road, Education City</p>
+    </div>
+
+
+    <!-- location-map starts  -->
+
+    <section class="loc-container" data-aos="zoom-in-right">
+        <div class="loc-img">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1769.3579978779085!2d76.10596921294925!3d27.509206642338267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396d6b5ddc3cd4a1%3A0xa1c051286e14dab2!2sJYOTI%20PUBLIC%20SENIOR%20SECONDARY%20SCHOOL!5e0!3m2!1sen!2sin!4v1750682739780!5m2!1sen!2sin"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- location-map ends -->
+
+
+    <!-- content wrapper -->
+
+    <div class="content-wrap">
+        <div class="back-short-cont">
+            <div class="back-short-cont-heading">
+                <h2>Follow Your School</h2>
+                <p>Explore More at given platforms.</p>
+            </div>
+        </div>
+        <div class="glo-container">
+            <div class="cen">
+                <div class="global-content  cont-1">
+                    <div class="img-with-link">
+                        <div class="img-with-link-text">
+                            <h2>Facebook</h2>
+                            <div class="img-with-link-text-link">
+                                <a href="">Visit</a>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-square-facebook" style="color: #319ef2;"></i>
+                    </div>
+                </div>
+
+                <div class="global-content  cont-2">
+                    <div class="img-with-link">
+                        <div class="img-with-link-text">
+                            <h2>Instagram</h2>
+                            <div class="img-with-link-text-link">
+                                <a href="">Visit</a>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-instagram" style="color: #ec5555;"></i>
+                    </div>
+                </div>
+
+                <div class="global-content  cont-3">
+                    <div class="img-with-link">
+                        <div class="img-with-link-text">
+                            <h2>Telegram</h2>
+                            <div class="img-with-link-text-link">
+                                <a href="">Visit</a>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-telegram" style="color: #439fe5;"></i>
+                    </div>
+                </div>
+
+                <div class="global-content  cont-4">
+                    <div class="img-with-link">
+                        <div class="img-with-link-text">
+                            <h2>Youtube</h2>
+                            <div class="img-with-link-text-link">
+                                <a href="">Visit</a>
+                            </div>
+                        </div>
+                        <i class="fa-brands fa-youtube" style="color: #eb2424;"></i>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- AOS JS -->
+        <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+        <script>
+            AOS.init({
+                duration: 800,
+                offset: 120,
+                once: true
+            });
+        </script>
+
+        <!-- JS -->
+        <script src="script.js">  </script>
+</body>
+
+</html>

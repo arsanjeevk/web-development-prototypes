@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="discover.css">
+
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <!-- top and bottom navbar starts here -->
+
+    <!-- Header -->
+    <header>
+        <div class="hamburger" onclick="toggleSidebar()">☰</div>
+        <div class="bell"><i class="fa-solid fa-bell"></i></div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="close-btn" onclick="toggleSidebar()">✖</span>
+        </div>
+        <div class="profile-section">
+            <img src="Untitled (22).png" alt="Profile Picture">
+            <h3>Mary Jane</h3>
+            <p>Student</p>
+        </div>
+        <ul>
+            <li><a href="#" onclick="switchTab('profile')">Profile</a></li>
+            <li><a href="#">Privacy & Policy</a></li>
+            <li><a href="#">Terms & condition</a></li>
+            <li><a href="#">Log Out</a></li>
+        </ul>
+    </aside>
+
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+
+    <div class="bottom-nav">
+        <a href="index.html"><button>
+                <i class="fas fa-home"></i>
+                <p>Home</p>
+            </button></a>
+        <a href="discover.html"><button class="active">
+                <i class="fa-solid fa-compass"></i>
+                <p>Explore</p>
+            </button></a>
+        <a href="performance.html"><button>
+                <i class="fa-solid fa-square-poll-vertical"></i>
+                <p>Results</p>
+            </button></a>
+        <a href="contact.html"><button>
+                <i class="fa-solid fa-headset"></i>
+                <p>Contact</p>
+            </button></a>
+    </div>
+
+
+
+    <!-- main contents starts here -->
+    <section class="main-content">
+        <div class="slider-container">
+            <div class="slider-wrapper">
+                <div class="slider-item">
+                    <img src="1.png" alt="Stunning Landscape">
+                    <div class="slider-caption">
+                        <h2>Stunning Landscape</h2>
+                        <p>Experience the breathtaking beauty of nature's canvas.</p>
+                    </div>
+                </div>
+                <div class="slider-item">
+                    <img src="2.png" alt="Urban Exploration">
+                    <div class="slider-caption">
+                        <h2>Urban Exploration</h2>
+                        <p>Uncover the vibrant secrets of the bustling city.</p>
+                    </div>
+                </div>
+                <div class="slider-item">
+                    <img src="3.png" alt="Abstract Art">
+                    <div class="slider-caption">
+                        <h2>Abstract Art</h2>
+                        <p>Dive into a world of imagination and boundless creativity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-dots">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- quotes section -->
+       <div class="news-main-container">
+        <h2 class="section-title"><i class="fa-solid fa-quote-left"></i>Today's Motivation</h2>
+        <div class="news-slider">
+            <div class="news-card">
+                <img src="q1.jpg" alt="News 1">
+            </div>
+            <div class="news-card">
+                <img src="q2.jpg" alt="News 2">
+            </div>
+        </div>
+    </div>
+
+
+    <!-- news section -->
+    <div class="news-main-container">
+        <h2 class="section-title"><i class="fa fa-bullhorn"></i> News & Events</h2>
+        <div class="news-slider">
+            <div class="news-card">
+                <img src="4.png" alt="News 1">
+                <div class="news-card-text">
+                    <h3>Annual Science Fair</h3>
+                    <p>Explore science innovations from our brilliant students!</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="5.png" alt="News 2">
+                <div class="news-card-text">
+                    <h3>Music Workshop</h3>
+                    <p>Interactive music sessions with live performances.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            offset: 120,
+            once: true
+        });
+    </script>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sliderWrapper = document.querySelector('.slider-wrapper');
+            const sliderItems = document.querySelectorAll('.slider-item');
+            // const prevButton = document.querySelector('.slider-nav.prev'); // Removed
+            // const nextButton = document.querySelector('.slider-nav.next'); // Removed
+            const sliderDotsContainer = document.querySelector('.slider-dots');
+
+            let currentIndex = 0;
+            const totalItems = sliderItems.length;
+            let autoPlayInterval;
+            const autoPlayDelay = 5000; // 5 seconds
+
+            // Function to update the slider position
+            function updateSlider() {
+                const offset = -currentIndex * 100; // Calculate offset in percentage
+                sliderWrapper.style.transform = `translateX(${offset}%)`;
+
+                // Update active class for slides
+                sliderItems.forEach((item, index) => {
+                    if (index === currentIndex) {
+                        item.classList.add('active');
+                    } else {
+                        item.classList.remove('active');
+                    }
+                });
+
+                updateDots();
+            }
+
+            // Function to go to the next slide
+            function goToNextSlide() {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateSlider();
+            }
+
+            // Function to go to the previous slide (kept for touch/keyboard)
+            function goToPrevSlide() {
+                currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+                updateSlider();
+            }
+
+            // Generate pagination dots
+            function createDots() {
+                sliderDotsContainer.innerHTML = ''; // Clear existing dots
+                for (let i = 0; i < totalItems; i++) {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    dot.dataset.index = i;
+                    dot.addEventListener('click', () => {
+                        currentIndex = i;
+                        updateSlider();
+                        resetAutoPlay();
+                    });
+                    sliderDotsContainer.appendChild(dot);
+                }
+            }
+
+            // Update active dot
+            function updateDots() {
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            // Auto-play functionality
+            function startAutoPlay() {
+                autoPlayInterval = setInterval(goToNextSlide, autoPlayDelay);
+            }
+
+            function stopAutoPlay() {
+                clearInterval(autoPlayInterval);
+            }
+
+            function resetAutoPlay() {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+
+            // Event Listeners for navigation buttons - REMOVED
+            // nextButton.addEventListener('click', () => {
+            //     goToNextSlide();
+            //     resetAutoPlay();
+            // });
+
+            // prevButton.addEventListener('click', () => {
+            //     goToPrevSlide();
+            //     resetAutoPlay();
+            // });
+
+            // Optional: Add keyboard navigation (left/right arrows)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    goToNextSlide();
+                    resetAutoPlay();
+                } else if (e.key === 'ArrowLeft') {
+                    goToPrevSlide();
+                    resetAutoPlay();
+                }
+            });
+
+            // Optional: Add touch/swipe support
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            sliderWrapper.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            });
+
+            sliderWrapper.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].clientX;
+                handleGesture();
+            });
+
+            function handleGesture() {
+                if (touchEndX < touchStartX - 50) { // Swiped left
+                    goToNextSlide();
+                    resetAutoPlay();
+                }
+                if (touchEndX > touchStartX + 50) { // Swiped right
+                    goToPrevSlide();
+                    resetAutoPlay();
+                }
+            }
+
+            // Initialize the slider
+            createDots();
+            updateSlider(); // Set initial slide and active dot
+            sliderItems[currentIndex].classList.add('active'); // Set initial active class for caption
+            startAutoPlay();
+        });
+
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
